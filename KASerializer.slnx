@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KASerializer/KASerializer.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/KASerializer.Tests/KASerializer.Tests.csproj" />
+  </Folder>
+</Solution>
