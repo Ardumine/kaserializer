@@ -14,6 +14,7 @@ public static class SerializerTools
     {
         if (type.IsPrimitive || type.IsPointer || type.IsEnum) return true;
         if (!type.IsValueType) return false;
+        if (type.IsGenericType) return false;
         return type
             .GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
             .All(f => IsUnmanagedStruct(f.FieldType));

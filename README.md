@@ -73,31 +73,39 @@ var back = ser.Deserialize<Person>(ms);
 ## Layout
 
 ```
-src/KASerializer/        the library
-  Serializer.cs          the engine (type classification + caching + public API)
-  KAType.cs              type classification (KASubTypes enum)
-  FastMethod.cs          compiled delegate wrapper for MethodInfo
-  SerializerTools.cs     reflection helpers classifying Type -> KASubTypes
-  Attributes.cs          [IgnoreParse]
-  Serializers/           per-category IL emitters
-    UnmanagedSerializer.cs   unmanaged structs/enums (memcpy)
-    StringSerializer.cs      UTF-16 length-prefixed (null + empty safe)
-    GuidSerializer.cs        16-byte
-    ClassSerializer.cs       classes (property-based)
-    NullableSerializer.cs    null-flag wrapper for reference types
-    ArraySerializer.cs       1D arrays (unmanaged + managed)
-    ListaSerializer.cs       List<T> (unmanaged + managed)
-    DictSerializer.cs        Dictionary<TKey,TValue>
-    DerivedSerializer.cs     polymorphic (writes assembly-qualified type name)
-    SpanSerializer.cs        (present but Span<T> is rejected at classify time)
-test/KASerializer.Tests/ round-trip test app
+src/KASerializer/             the library
+  Serializer.cs               the engine (type classification + caching + public API)
+  KAType.cs                   type classification (KASubTypes enum)
+  FastMethod.cs               compiled delegate wrapper for MethodInfo
+  SerializerTools.cs          reflection helpers classifying Type -> KASubTypes
+  Attributes.cs               [IgnoreParse]
+  Serializers/                per-category IL emitters
+    UnmanagedSerializer.cs    unmanaged structs/enums (memcpy)
+    StringSerializer.cs       UTF-16 length-prefixed (null + empty safe)
+    GuidSerializer.cs         16-byte
+    ClassSerializer.cs        classes (property-based)
+    NullableSerializer.cs     null-flag wrapper for reference types
+    ArraySerializer.cs        1D arrays (unmanaged + managed)
+    ListaSerializer.cs        List<T> (unmanaged + managed)
+    DictSerializer.cs         Dictionary<TKey,TValue>
+    DerivedSerializer.cs      polymorphic (writes assembly-qualified type name)
+    SpanSerializer.cs         (present but Span<T> is rejected at classify time)
+test/KASerializer.Tests/      xUnit test suite (64 tests)
+  Samples.cs                  annotated usage examples
+  Types.cs                    shared test type definitions
+  TestBase.cs                 RoundTrip<T> helper
+  PrimitiveTests.cs           min/max, NaN/Infinity, flags enums
+  StringGuidTests.cs          edge cases (null, empty, unicode, null chars)
+  CollectionTests.cs          arrays, lists, dictionaries — empty, null entries
+  ClassStructTests.cs         deep nesting, polymorphism, IgnoreParse
+  NullableTests.cs            reference-type nullables
+  ConcurrencyTests.cs         10 threads × 100 round-trips + mixed types
+  StressTests.cs              1M array, 100k loop, 1MB string, deep nesting
 ```
 
 ## Build & test
 
 ```bash
 dotnet build
-dotnet run --project test/KASerializer.Tests
+dotnet test
 ```
-
-Expects `passed: 30 / failed: 0 / ALL OK`.
